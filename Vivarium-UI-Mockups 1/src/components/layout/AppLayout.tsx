@@ -23,7 +23,11 @@ import {
   Network,
   List,
   Kanban,
-  Map
+  Map,
+  Activity,
+  AlertTriangle,
+  Bell,
+  Home
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/Button';
@@ -41,27 +45,27 @@ export default function AppLayout() {
     { name: 'Management', header: true },
     { name: 'User Management', href: '/admin/users', icon: Users },
     { name: 'Roles & Access', href: '/admin/roles', icon: Shield },
-    { name: 'Staff Management', href: '/admin/staff', icon: CalendarDays },
+    { name: 'Staff Management', href: '/admin/staff', icon: Users },
     { name: 'Facilities', header: true },
-    { name: 'Dashboard', href: '/admin/facilities', icon: Building2 }, // Used to be Facility Config
+    { name: 'Facilities Dashboard', href: '/admin/facilities', icon: Building2 },
     { name: 'Explorer (Tree)', href: '/admin/facility-explorer', icon: Box },
     { name: 'Monitoring', header: true },
     { name: 'Task Center', href: '/admin/tasks', icon: ClipboardList },
-    { name: 'Live Monitoring', href: '/admin/cages', icon: Inbox },
-    { name: 'Incident Log', href: '/admin/incidents', icon: Kanban },
+    { name: 'Live Monitoring', href: '/admin/cages', icon: Activity },
+    { name: 'Incident Log', href: '/admin/incidents', icon: AlertTriangle },
     { name: 'Analytics', header: true },
     { name: 'System Reports', href: '/admin/reports', icon: BarChart3 },
     { name: 'System Core', header: true },
     { name: 'General Settings', href: '/admin/settings', icon: User },
-    { name: 'Notification Setup', href: '/admin/notifications', icon: Inbox },
+    { name: 'Notification Setup', href: '/admin/notifications', icon: Bell },
     { name: 'Integration Hub', href: '/admin/integrations', icon: Network },
   ];
 
   const staffNavigation = [
-    { name: 'Dashboard', href: '/staff', icon: LayoutDashboard },
+    { name: 'Dashboard', href: '/staff', icon: Home },
     { name: 'Operations', header: true },
     { name: 'Task Center', href: '/staff/tasks', icon: ClipboardList },
-    { name: 'Cage Monitoring', href: '/staff/cages', icon: Inbox },
+    { name: 'Cage Monitoring', href: '/staff/cages', icon: Activity },
     { name: 'Shift Schedule', href: '/staff/schedule', icon: CalendarDays },
     { name: 'Account', header: true },
     { name: 'Profile Settings', href: '/staff/settings', icon: User },
@@ -125,16 +129,15 @@ export default function AppLayout() {
                     : "hover:bg-slate-800 text-slate-300"
                 )}
               >
-                {({ isActive }) => (
-                  <>
-                    <div className={cn(
-                      "w-4 h-4 rounded-sm flex-shrink-0 flex items-center justify-center",
-                      isActive ? "border-2 border-blue-400" : "border border-slate-500"
-                    )}>
-                    </div>
-                    {item.name}
-                  </>
-                )}
+                {({ isActive }) => {
+                  const Icon = item.icon;
+                  return (
+                    <>
+                      {Icon && <Icon className={cn("w-4 h-4 flex-shrink-0", isActive ? "text-blue-500" : "text-slate-400")} />}
+                      {item.name}
+                    </>
+                  );
+                }}
               </NavLink>
             );
           })}

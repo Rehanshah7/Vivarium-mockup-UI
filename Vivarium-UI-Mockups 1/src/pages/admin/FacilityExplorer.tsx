@@ -204,9 +204,9 @@ export default function FacilityExplorer() {
         <p className="text-sm text-slate-500 mt-1">A streamlined, hierarchical view to quickly manage facilities, floors, rooms, and racks.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-180px)] min-h-[600px]">
+      <div className="flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:h-[calc(100vh-180px)] lg:min-h-[600px]">
         {/* Left Pane - Tree View */}
-        <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl flex flex-col overflow-hidden shadow-sm">
+        <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl flex flex-col overflow-hidden shadow-sm h-[400px] lg:h-auto shrink-0">
           <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
             <h2 className="font-semibold text-slate-800 text-sm">Structure</h2>
             <Button size="sm" variant="outline" className="h-7 text-xs px-2 gap-1" onClick={() => handleAddItem(null, 'facility')}>
@@ -226,10 +226,10 @@ export default function FacilityExplorer() {
         </div>
 
         {/* Right Pane - Detail View */}
-        <div className="lg:col-span-8 bg-white border border-slate-200 rounded-xl flex flex-col shadow-sm">
+        <div className="lg:col-span-8 bg-white border border-slate-200 rounded-xl flex flex-col shadow-sm min-h-[500px] lg:min-h-0">
           {selectedNodeInfo ? (
             <>
-              <div className="p-5 border-b border-slate-100 flex items-start justify-between bg-slate-50/50">
+              <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-start justify-between bg-slate-50/50 gap-4 sm:gap-2">
                 <div>
                   <div className="flex items-center gap-2 text-xs font-semibold text-blue-600 uppercase tracking-wider mb-1">
                     {renderIcon(selectedNodeInfo.node.type)}
@@ -240,7 +240,7 @@ export default function FacilityExplorer() {
                     Path: {selectedNodeInfo.path.map(n => n.name).join(' / ')}
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {selectedNodeInfo.node.type === 'facility' && (
                     <Button size="sm" variant="outline" className="h-8 gap-1" onClick={() => handleAddItem(selectedNodeInfo.node.id, 'floor')}>
                       <Plus className="w-3.5 h-3.5" /> Add Floor
@@ -282,7 +282,7 @@ export default function FacilityExplorer() {
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <label className="text-sm font-medium text-slate-700">Name</label>
                       <Input 
@@ -317,7 +317,7 @@ export default function FacilityExplorer() {
 
                   {selectedNodeInfo.node.type === 'rack' && (
                     <>
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <label className="text-sm font-medium text-slate-700">Grid Rows</label>
                           <Input 
@@ -397,11 +397,11 @@ export default function FacilityExplorer() {
                     </>
                   )}
 
-                  <div className="pt-4 border-t border-slate-100 flex gap-3">
+                  <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-3">
                     <Button onClick={handleSaveNode} className="gap-2 w-full sm:w-auto text-sm shrink-0 font-medium tracking-wide">
                       <Save className="w-4 h-4" /> Save Changes
                     </Button>
-                    <div className="flex-1 text-xs text-slate-400 flex items-center">
+                    <div className="flex-1 text-xs text-slate-400 flex items-center justify-center sm:justify-start">
                       Changes are applied locally to the tree.
                     </div>
                   </div>
@@ -443,7 +443,7 @@ export default function FacilityExplorer() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 mt-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
                 <div className="p-3 bg-white border border-slate-200 rounded-lg shadow-sm">
                   <div className="text-xs font-semibold uppercase text-slate-500 mb-1">Row</div>
                   <div className="text-lg font-medium">{cageModal.row}</div>
@@ -456,7 +456,7 @@ export default function FacilityExplorer() {
               
               <div className="space-y-3 mt-6">
                 <h4 className="text-sm font-semibold text-slate-800 border-b pb-1">Live Sensor Data</h4>
-                <div className="flex gap-4">
+                <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
                   <div className="flex-1 rounded p-2 border border-slate-100 bg-slate-50 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-green-500 shrink-0"></span>
                     <div className="flex-1">
